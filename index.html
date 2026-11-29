@@ -3,1303 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سوق العلامات - لمسة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <title>سوق العلامات — نظام إدارة الطلبات والمخزن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="dashboard-wrapper">
-    <!-- القائمة الجانبية -->
+  <div class="app-shell">
+    <!-- القائمة الجانبية اليمنى -->
     <aside class="sidebar">
-      <div class="sidebar-header">
-        <div class="logo-box">س</div>
-        <span class="logo-text">سوق العلامات</span>
+      <div class="brand-box">
+        <div class="brand-mark">س</div>
+        <div>
+          <div class="brand-title">سوق العلامات</div>
+          <div class="brand-sub" id="roleBadgeText">لوحة العلامة التجارية</div>
+        </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <a href="#" class="nav-item active" data-page="home">
-          <i class="fa-solid fa-house"></i>
+      <div class="role-switcher">
+        <button class="role-btn active" id="btnBrandRole" onclick="switchRole('brand')">العلامة التجارية</button>
+        <button class="role-btn" id="btnWarehouseRole" onclick="switchRole('warehouse')">مسؤول المخزن</button>
+      </div>
+
+      <!-- قائمة العلامة التجارية -->
+      <nav class="nav-menu" id="brandNav">
+        <div class="nav-section-title">إدارة المتجر</div>
+        <button class="nav-item" data-view="home" onclick="navigateTo('home')">
           <span>الرئيسية</span>
-        </a>
+        </button>
+        <button class="nav-item" data-view="products" onclick="navigateTo('products')">
+          <span>المنتجات</span>
+        </button>
 
-        <div class="nav-group-title">إدارة المتجر</div>
-
-        <div class="nav-group-wrapper">
-          <a href="#" class="nav-item has-sub" id="productsParentBtn">
-            <div class="nav-right">
-              <i class="fa-solid fa-box-open"></i>
-              <span>المنتجات</span>
-            </div>
-            <i class="fa-solid fa-chevron-down arrow"></i>
-          </a>
-          <div class="sub-menu" id="productsSubMenu">
-            <a href="#" class="sub-item" data-page="products">كل المنتجات</a>
-            <a href="#" class="sub-item" data-page="add-product">إضافة منتج</a>
+        <div class="nav-group-open">
+          <button class="nav-item active" data-view="all-orders" onclick="navigateTo('all-orders')">
+            <span>الطلبات</span>
+            <span class="nav-pill">12</span>
+          </button>
+          <div class="sub-menu">
+            <button class="sub-item active" data-view="all-orders" onclick="navigateTo('all-orders')">كل الطلبات</button>
+            <button class="sub-item" data-view="new-orders" onclick="navigateTo('new-orders')">
+              <span>الجديدة</span>
+              <span class="sub-badge">12</span>
+            </button>
+            <button class="sub-item" data-view="in-progress" onclick="navigateTo('in-progress')">
+              <span>قيد التنفيذ</span>
+              <span class="sub-badge">17</span>
+            </button>
+            <button class="sub-item" data-view="completed-orders" onclick="navigateTo('completed-orders')">المكتملة</button>
           </div>
         </div>
 
-        <a href="#" class="nav-item">
-          <div class="nav-right">
-            <i class="fa-solid fa-clipboard-list"></i>
-            <span>الطلبات</span>
-          </div>
-          <div class="nav-left">
-            <span class="badge yellow">12</span>
-            <i class="fa-solid fa-chevron-down arrow"></i>
-          </div>
-        </a>
+        <button class="nav-item" data-view="inventory" onclick="navigateTo('inventory')">
+          <span>المخزون</span>
+        </button>
 
-        <a href="#" class="nav-item">
-          <div class="nav-right">
-            <i class="fa-solid fa-cubes"></i>
-            <span>المخزون</span>
-          </div>
-          <span class="badge gray">8</span>
-        </a>
+        <div class="nav-section-title">الأداء</div>
+        <button class="nav-item" data-view="sales" onclick="navigateTo('sales')">المبيعات</button>
+        <button class="nav-item" data-view="reports" onclick="navigateTo('reports')">التقارير</button>
 
-        <div class="nav-group-title">الأداء</div>
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-coins"></i>
-          <span>المبيعات</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-chart-column"></i>
-          <span>التقارير</span>
-        </a>
+        <div class="nav-section-title">النظام</div>
+        <button class="nav-item" data-view="notifications" onclick="navigateTo('notifications')">
+          <span>الإشعارات</span>
+          <span class="nav-pill">3</span>
+        </button>
+        <button class="nav-item" data-view="settings" onclick="navigateTo('settings')">إعدادات العلامة التجارية</button>
+      </nav>
 
-        <div class="nav-group-title">النظام</div>
-        <a href="#" class="nav-item">
-          <div class="nav-right">
-            <i class="fa-regular fa-bell"></i>
-            <span>الإشعارات</span>
-          </div>
-          <span class="badge yellow">3</span>
-        </a>
-        <a href="#" class="nav-item">
-          <i class="fa-solid fa-gear"></i>
-          <span>إعدادات العلامة التجارية</span>
-        </a>
+      <!-- قائمة مسؤول المخزن -->
+      <nav class="nav-menu hidden" id="warehouseNav">
+        <button class="nav-item active" data-view="warehouse-home" onclick="navigateTo('warehouse-home')">الرئيسية</button>
+        <div class="nav-section-title">الاستلام</div>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">
+          <span>الشحنات الواردة</span>
+          <span class="nav-pill">18</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">تم الاستلام</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">
+          <span>المشكلات</span>
+          <span class="nav-pill">6</span>
+        </button>
+
+        <div class="nav-section-title">الطلبات</div>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">قيد الانتظار</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">داخل المخزن</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">مكتملة</button>
+
+        <div class="nav-section-title">التجميع</div>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">في انتظار المنتجات</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">
+          <span>جاهزة للتجميع</span>
+          <span class="nav-pill">14</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">تم التجميع</button>
+
+        <div class="nav-section-title">التغليف والشحن</div>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">جاهزة للتغليف</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">تم التغليف</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">
+          <span>جاهزة للشحن</span>
+          <span class="nav-pill">9</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">في انتظار المندوب</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">تم التسليم للمندوب</button>
+
+        <div class="nav-section-title">أخرى</div>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">المرتجعات</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">المشكلات</button>
+        <button class="nav-item" onclick="navigateTo('warehouse-home')">التقارير</button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="brand-card">
-          <div class="brand-avatar">ل</div>
-          <div class="brand-info">
-            <span class="brand-name">لمسة</span>
-            <span class="brand-status"><i class="fa-solid fa-check"></i> علامة معتمدة</span>
-          </div>
+        <div class="avatar-circle">ل</div>
+        <div>
+          <div class="footer-name" id="footerTitle">لمسة</div>
+          <div class="footer-sub" id="footerSub">علامة معتمدة ✓</div>
         </div>
       </div>
     </aside>
 
     <!-- المحتوى الرئيسي -->
-    <main class="main-content">
-      <!-- الشريط العلوي المشترك -->
+    <div class="main-wrapper">
+      <!-- الشريط العلوي -->
       <header class="topbar">
         <div class="topbar-right">
-          <h1 class="page-title" id="topPageTitle">الرئيسية</h1>
-          <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="globalSearch" placeholder="ابحث عن طلب أو منتج أو عميل" />
+          <h1 class="page-title" id="topbarTitle">الطلبات</h1>
+        </div>
+
+        <div class="topbar-center">
+          <div class="global-search">
+            <span>🔍</span>
+            <input type="text" id="globalSearchInput" placeholder="ابحث عن طلب أو منتج أو عميل..." oninput="handleGlobalSearch(this.value)" />
           </div>
         </div>
 
         <div class="topbar-left">
-          <div class="dropdown-wrapper">
-            <button class="icon-btn" id="notifBtn">
-              <i class="fa-regular fa-bell"></i>
-              <span class="notif-dot">3</span>
-            </button>
-            <div class="dropdown-menu notif-menu" id="notifMenu">
-              <div class="notif-item warning">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <div>
-                  <p>مخزون «حقيبة قماش مطرزة» وصل إلى 4 قطع</p>
-                  <span>منذ 15 دقيقة</span>
-                </div>
-              </div>
-              <div class="notif-item info">
-                <i class="fa-solid fa-truck"></i>
-                <div>
-                  <p>تم تسليم الطلب #LB-1050 إلى المندوب</p>
-                  <span>منذ ساعة</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="dropdown-wrapper">
-            <button class="profile-btn" id="profileBtn">
-              <div class="profile-avatar">ل</div>
-              <div class="profile-text">
-                <span class="p-brand">لمسة</span>
-                <span class="p-user">سارة محمود</span>
-              </div>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="dropdown-menu profile-menu" id="profileMenu">
-              <a href="#"><i class="fa-regular fa-user"></i> حسابي</a>
-              <a href="#"><i class="fa-solid fa-gear"></i> إعدادات العلامة</a>
-              <hr />
-              <a href="#" class="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج</a>
+          <button class="icon-btn" title="الإشعارات" onclick="navigateTo('notifications')">
+            🔔 <span class="dot-badge">3</span>
+          </button>
+          <div class="user-profile">
+            <div class="avatar-circle small">ل</div>
+            <div class="user-meta">
+              <div class="user-name" id="topUserName">لمسة</div>
+              <div class="user-role" id="topUserRole">سارة محمود</div>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- ================= 1. صفحة الرئيسية ================= -->
-      <div id="page-home" class="page-section active">
-        <section class="welcome-bar">
-          <div>
-            <div class="breadcrumb">لمسة / الرئيسية</div>
-            <h2 class="welcome-title">مرحباً، سارة 👋</h2>
-            <p class="welcome-sub">إليك ملخص أداء علامتك التجارية اليوم</p>
-          </div>
-
-          <div class="dropdown-wrapper">
-            <button class="date-filter-btn" id="dateFilterBtn">
-              <i class="fa-regular fa-calendar"></i>
-              <span id="selectedDateText">آخر 30 يوم</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="dropdown-menu date-menu" id="dateMenu">
-              <button class="date-option" data-range="7">آخر 7 أيام</button>
-              <button class="date-option active" data-range="30">آخر 30 يوم <i class="fa-solid fa-check"></i></button>
-              <button class="date-option" data-range="90">آخر 3 أشهر</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>المبيعات</span>
-              <span class="kpi-icon yellow"><i class="fa-solid fa-coins"></i></span>
-            </div>
-            <div class="kpi-value">48,500 <small>ج.م</small></div>
-            <div class="kpi-footer">
-              <span>هذا الشهر</span>
-              <span class="trend up">18.2% ↗</span>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>الطلبات الجديدة</span>
-              <span class="kpi-icon blue"><i class="fa-solid fa-file-invoice"></i></span>
-            </div>
-            <div class="kpi-value">24</div>
-            <div class="kpi-footer">
-              <span>منذ آخر 7 أيام</span>
-              <span class="trend up">8% ↗</span>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>الطلبات قيد التنفيذ</span>
-              <span class="kpi-icon orange"><i class="fa-regular fa-clock"></i></span>
-            </div>
-            <div class="kpi-value">17</div>
-            <div class="kpi-footer">
-              <span>تشمل قيد التجهيز</span>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>منتجات منخفضة المخزون</span>
-              <span class="kpi-icon red"><i class="fa-solid fa-triangle-exclamation"></i></span>
-            </div>
-            <div class="kpi-value">8</div>
-            <div class="kpi-footer">
-              <span>تحتاج لإعادة التوفير</span>
-              <span class="trend down">3 ↘</span>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>إجمالي المنتجات</span>
-              <span class="kpi-icon olive"><i class="fa-solid fa-box"></i></span>
-            </div>
-            <div class="kpi-value">128</div>
-            <div class="kpi-footer">
-              <span>12 منتج نشط</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="middle-grid">
-          <div class="card chart-card">
-            <div class="card-header">
-              <div>
-                <h3>نظرة عامة على المبيعات</h3>
-                <span class="sub-text">آخر 30 يوم</span>
-                <div class="chart-total">
-                  <strong>48,500 ج.م</strong>
-                  <span class="trend up">18.2% ↗</span>
-                  <span class="sub-text">مقارنة بالفترة السابقة</span>
-                </div>
-              </div>
-              <div class="chart-tabs">
-                <button class="chart-tab" data-days="7">7 أيام</button>
-                <button class="chart-tab active" data-days="30">30 يوم</button>
-                <button class="chart-tab" data-days="90">3 أشهر</button>
-              </div>
-            </div>
-            <div class="chart-container">
-              <canvas id="salesChart"></canvas>
-            </div>
-          </div>
-
-          <div class="card attention-card">
-            <div class="card-header">
-              <h3>يحتاج إلى انتباهك</h3>
-              <span class="badge red">3 •</span>
-            </div>
-
-            <div class="alert-list">
-              <div class="alert-box yellow">
-                <div class="alert-content">
-                  <i class="fa-solid fa-triangle-exclamation"></i>
-                  <div>
-                    <h4>حقيبة قماش مطرزة</h4>
-                    <p>مخزون منخفض • متبقي 4 قطع فقط</p>
-                  </div>
-                </div>
-                <button class="btn-outline" onclick="navigateTo('products')">إعادة التوفير</button>
-              </div>
-
-              <div class="alert-box pink">
-                <div class="alert-content">
-                  <i class="fa-regular fa-clock"></i>
-                  <div>
-                    <h4>طلب #LB-1048</h4>
-                    <p>بانتظار التأكيد منذ أكثر من 6 ساعات</p>
-                  </div>
-                </div>
-                <button class="btn-outline">عرض الطلب</button>
-              </div>
-
-              <div class="alert-box gray">
-                <div class="alert-content">
-                  <i class="fa-solid fa-circle-info"></i>
-                  <div>
-                    <h4>حقيبة قماش مطرزة</h4>
-                    <p>منتج مرتفع الطلب • يُنصح بزيادة المخزون</p>
-                  </div>
-                </div>
-                <button class="btn-outline" onclick="navigateTo('products')">تفعيل</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="order-status-section">
-          <div class="section-head">
-            <div>
-              <h3>حالة الطلبات</h3>
-              <p>تابع رحلة طلباتك من الاستلام وحتى الإكمال</p>
-            </div>
-            <a href="#" class="link-btn">عرض كل الطلبات</a>
-          </div>
-
-          <div class="status-grid">
-            <div class="status-card">
-              <div class="status-top">
-                <span>طلبات جديدة</span>
-                <span class="status-icon blue"><i class="fa-regular fa-file-lines"></i></span>
-              </div>
-              <div class="status-num">12</div>
-              <div class="progress-bar"><span style="width: 35%; background: #3b82f6;"></span></div>
-              <small>بانتظار قبولك</small>
-            </div>
-
-            <div class="status-card">
-              <div class="status-top">
-                <span>قيد التجهيز</span>
-                <span class="status-icon yellow"><i class="fa-regular fa-clock"></i></span>
-              </div>
-              <div class="status-num">8</div>
-              <div class="progress-bar"><span style="width: 25%; background: #eab308;"></span></div>
-              <small>جارٍ تجهيزها</small>
-            </div>
-
-            <div class="status-card">
-              <div class="status-top">
-                <span>تم تسليمها للمخزن</span>
-                <span class="status-icon purple"><i class="fa-solid fa-truck-fast"></i></span>
-              </div>
-              <div class="status-num">15</div>
-              <div class="progress-bar"><span style="width: 45%; background: #8b5cf6;"></span></div>
-              <small>في عهدة مخزن المنصة</small>
-            </div>
-
-            <div class="status-card">
-              <div class="status-top">
-                <span>مكتملة</span>
-                <span class="status-icon green"><i class="fa-solid fa-check"></i></span>
-              </div>
-              <div class="status-num">42</div>
-              <div class="progress-bar"><span style="width: 85%; background: #10b981;"></span></div>
-              <small>تم تسليمها للعملاء</small>
-            </div>
-          </div>
-        </section>
-
-        <section class="bottom-grid">
-          <div class="card orders-table-card">
-            <div class="card-header">
-              <h3>آخر الطلبات</h3>
-              <a href="#" class="link-btn">عرض كل الطلبات</a>
-            </div>
-
-            <div class="table-tabs" id="orderTabs">
-              <button class="tab-btn active" data-filter="all">الكل <span>5</span></button>
-              <button class="tab-btn" data-filter="new">جديدة <span>1</span></button>
-              <button class="tab-btn" data-filter="processing">قيد التنفيذ <span>3</span></button>
-              <button class="tab-btn" data-filter="completed">مكتملة <span>1</span></button>
-              <button class="tab-btn" data-filter="cancelled">ملغية <span>0</span></button>
-            </div>
-
-            <div class="table-responsive">
-              <table class="orders-table">
-                <thead>
-                  <tr>
-                    <th>رقم الطلب</th>
-                    <th>العميل</th>
-                    <th>المنتجات</th>
-                    <th>التاريخ</th>
-                    <th>الإجمالي</th>
-                    <th>الحالة</th>
-                    <th>الإجراء</th>
-                  </tr>
-                </thead>
-                <tbody id="ordersBody">
-                  <tr data-status="new">
-                    <td class="order-id">#LB-1052</td>
-                    <td>محمد أحمد</td>
-                    <td>3 منتجات</td>
-                    <td>اليوم، 10:42 ص</td>
-                    <td class="price">1,250 ج.م</td>
-                    <td><span class="pill blue">• جديد</span></td>
-                    <td><button class="btn-view">عرض</button></td>
-                  </tr>
-                  <tr data-status="processing">
-                    <td class="order-id">#LB-1051</td>
-                    <td>مي سمير</td>
-                    <td>منتج واحد</td>
-                    <td>اليوم، 09:15 ص</td>
-                    <td class="price">380 ج.م</td>
-                    <td><span class="pill yellow">• قيد التجهيز</span></td>
-                    <td><button class="btn-view">عرض</button></td>
-                  </tr>
-                  <tr data-status="processing">
-                    <td class="order-id">#LB-1050</td>
-                    <td>كريم عادل</td>
-                    <td>2 منتجات</td>
-                    <td>أمس، 06:30 م</td>
-                    <td class="price">890 ج.م</td>
-                    <td><span class="pill purple">• تم تسليمه للمخزن</span></td>
-                    <td><button class="btn-view">عرض</button></td>
-                  </tr>
-                  <tr data-status="completed">
-                    <td class="order-id">#LB-1049</td>
-                    <td>هبة مصطفى</td>
-                    <td>4 منتجات</td>
-                    <td>أمس، 01:12 م</td>
-                    <td class="price">2,140 ج.م</td>
-                    <td><span class="pill green">• مكتمل</span></td>
-                    <td><button class="btn-view">عرض</button></td>
-                  </tr>
-                  <tr data-status="processing">
-                    <td class="order-id">#LB-1048</td>
-                    <td>يوسف حسن</td>
-                    <td>2 منتجات</td>
-                    <td>20 نوفمبر، 04:05 م</td>
-                    <td class="price">760 ج.م</td>
-                    <td><span class="pill yellow">• قيد التجهيز</span></td>
-                    <td><button class="btn-view">عرض</button></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="table-footer">عرض 5 من آخر الطلبات</div>
-          </div>
-
-          <div class="side-widgets">
-            <div class="card">
-              <div class="card-header">
-                <h3>أفضل المنتجات مبيعاً</h3>
-              </div>
-              <div class="top-products-list">
-                <div class="product-row">
-                  <div class="prod-right">
-                    <span class="rank">1</span>
-                    <div class="prod-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
-                    <div>
-                      <h4>شمعة عطرية</h4>
-                      <small>112 وحدة مباعة</small>
-                    </div>
-                  </div>
-                  <strong class="prod-price">9,520 ج.م</strong>
-                </div>
-
-                <div class="product-row">
-                  <div class="prod-right">
-                    <span class="rank">2</span>
-                    <div class="prod-icon"><i class="fa-regular fa-gem"></i></div>
-                    <div>
-                      <h4>سوار خرز</h4>
-                      <small>97 وحدة مباعة</small>
-                    </div>
-                  </div>
-                  <strong class="prod-price">4,850 ج.م</strong>
-                </div>
-
-                <div class="product-row">
-                  <div class="prod-right">
-                    <span class="rank">3</span>
-                    <div class="prod-icon"><i class="fa-solid fa-bag-shopping"></i></div>
-                    <div>
-                      <h4>حقيبة قماش مطرزة</h4>
-                      <small>64 وحدة مباعة</small>
-                    </div>
-                  </div>
-                  <strong class="prod-price">16,000 ج.م</strong>
-                </div>
-
-                <div class="product-row">
-                  <div class="prod-right">
-                    <span class="rank">4</span>
-                    <div class="prod-icon"><i class="fa-solid fa-mug-hot"></i></div>
-                    <div>
-                      <h4>كوب سيراميك يدوي</h4>
-                      <small>58 وحدة مباعة</small>
-                    </div>
-                  </div>
-                  <strong class="prod-price">6,960 ج.م</strong>
-                </div>
-
-                <div class="product-row">
-                  <div class="prod-right">
-                    <span class="rank">5</span>
-                    <div class="prod-icon"><i class="fa-solid fa-wallet"></i></div>
-                    <div>
-                      <h4>محفظة جلدية</h4>
-                      <small>41 وحدة مباعة</small>
-                    </div>
-                  </div>
-                  <strong class="prod-price">12,300 ج.م</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="card quick-actions-card">
-              <h3>إجراءات سريعة</h3>
-              <button class="quick-btn primary" onclick="navigateTo('add-product')"><i class="fa-solid fa-plus"></i> إضافة منتج</button>
-              <button class="quick-btn" onclick="navigateTo('products')"><i class="fa-regular fa-file-lines"></i> عرض المنتجات</button>
-              <button class="quick-btn" onclick="navigateTo('products')"><i class="fa-solid fa-cubes"></i> إدارة المخزون</button>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- ================= 2. صفحة كل المنتجات ================= -->
-      <div id="page-products" class="page-section">
-        <section class="welcome-bar">
-          <div>
-            <div class="breadcrumb">لمسة / المنتجات</div>
-            <h2 class="welcome-title">المنتجات</h2>
-            <p class="welcome-sub">إدارة منتجات علامتك التجارية ومتابعة حالتها ومخزونها.</p>
-          </div>
-          <button class="btn-dark-primary" onclick="navigateTo('add-product')">
-            <i class="fa-solid fa-plus"></i> إضافة منتج
-          </button>
-        </section>
-
-        <section class="products-kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>إجمالي المنتجات</span>
-              <span class="kpi-icon olive"><i class="fa-solid fa-box"></i></span>
-            </div>
-            <div class="kpi-value">128</div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <span>المنتجات النشطة</span>
-              <span class="kpi-icon green-soft"><i class="fa-solid fa-check"></i></span>
-            </div>
-            <div class="kpi-value">116</div>
-          </div>
-
-          <div class="kpi-card border-yellow">
-            <div class="kpi-top">
-              <span>منخفضة المخزون</span>
-              <span class="kpi-icon yellow"><i class="fa-solid fa-triangle-exclamation"></i></span>
-            </div>
-            <div class="kpi-value">8</div>
-          </div>
-
-          <div class="kpi-card border-red">
-            <div class="kpi-top">
-              <span>غير متوفرة</span>
-              <span class="kpi-icon red-soft"></span>
-            </div>
-            <div class="kpi-value">4</div>
-          </div>
-        </section>
-
-        <section class="card filter-bar-card">
-          <div class="filter-controls">
-            <div class="search-box full-search">
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" id="productSearchInput" placeholder="ابحث باسم المنتج أو SKU..." />
-            </div>
-
-            <select class="filter-select" id="categoryFilter">
-              <option value="all">كل التصنيفات</option>
-              <option value="إكسسوارات">إكسسوارات</option>
-              <option value="ديكور">ديكور</option>
-              <option value="منزل">منزل</option>
-              <option value="عناية وجمال">عناية وجمال</option>
-              <option value="ملابس">ملابس</option>
-              <option value="هدايا">هدايا</option>
-            </select>
-
-            <select class="filter-select" id="statusFilter">
-              <option value="all">كل الحالات</option>
-              <option value="active">نشط</option>
-              <option value="low">منخفض المخزون</option>
-              <option value="out">غير متوفر</option>
-              <option value="inactive">غير نشط</option>
-            </select>
-
-            <select class="filter-select" id="sortFilter">
-              <option value="newest">ترتيب حسب: الأحدث</option>
-              <option value="price-high">السعر: من الأعلى للأقل</option>
-              <option value="stock-low">المخزون: الأقل أولاً</option>
-            </select>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="table-responsive">
-            <table class="orders-table products-table">
-              <thead>
-                <tr>
-                  <th>المنتج</th>
-                  <th>SKU</th>
-                  <th>التصنيف</th>
-                  <th>السعر</th>
-                  <th>المخزون</th>
-                  <th>الحالة</th>
-                  <th>آخر تحديث</th>
-                  <th>الإجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="productsTableBody">
-                <tr class="clickable-row" data-category="إكسسوارات" data-status="active" data-product-id="bag-001">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb yellow"><i class="fa-solid fa-bag-shopping"></i></div>
-                      <div>
-                        <div class="prod-title">حقيبة قماش مطرزة</div>
-                        <div class="prod-color">اللون: بيج</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-BAG-001</span></td>
-                  <td>إكسسوارات</td>
-                  <td class="price">450 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span>24</span>
-                      <div class="mini-bar"><span style="width: 65%; background: #334155;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill green"><i class="fa-solid fa-check"></i> نشط</span></td>
-                  <td>اليوم</td>
-                  <td><button class="dots-btn" title="تفاصيل المنتج"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="ديكور" data-status="low" data-product-id="candle-014">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb blue"><i class="fa-solid fa-fire-flame-curved"></i></div>
-                      <div>
-                        <div class="prod-title">شمعة عطرية</div>
-                        <div class="prod-color">اللون: أبيض</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-CND-014</span></td>
-                  <td>ديكور</td>
-                  <td class="price">280 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span class="text-warning">4</span>
-                      <div class="mini-bar"><span style="width: 18%; background: #eab308;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill yellow"><i class="fa-solid fa-triangle-exclamation"></i> منخفض المخزون</span></td>
-                  <td>اليوم</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="منزل" data-status="out" data-product-id="cup-008">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb pink"><i class="fa-solid fa-mug-hot"></i></div>
-                      <div>
-                        <div class="prod-title">كوب سيراميك يدوي</div>
-                        <div class="prod-color">اللون: أزرق</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-CUP-008</span></td>
-                  <td>منزل</td>
-                  <td class="price">320 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span class="text-danger">0</span>
-                      <div class="mini-bar"><span style="width: 0%;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill red"><i class="fa-solid fa-xmark"></i> غير متوفر</span></td>
-                  <td>اليوم</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="إكسسوارات" data-status="active" data-product-id="wallet-021">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb mint"><i class="fa-solid fa-wallet"></i></div>
-                      <div>
-                        <div class="prod-title">محفظة جلدية</div>
-                        <div class="prod-color">اللون: بني</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-WLT-021</span></td>
-                  <td>إكسسوارات</td>
-                  <td class="price">650 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span>18</span>
-                      <div class="mini-bar"><span style="width: 50%; background: #334155;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill green"><i class="fa-solid fa-check"></i> نشط</span></td>
-                  <td>أمس</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="إكسسوارات" data-status="active" data-product-id="bag-001">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb gray"><i class="fa-regular fa-gem"></i></div>
-                      <div>
-                        <div class="prod-title">سوار خرز</div>
-                        <div class="prod-color">اللون: أزرق</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-BRC-031</span></td>
-                  <td>إكسسوارات</td>
-                  <td class="price">180 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span>35</span>
-                      <div class="mini-bar"><span style="width: 80%; background: #334155;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill green"><i class="fa-solid fa-check"></i> نشط</span></td>
-                  <td>أمس</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="ديكور" data-status="active" data-product-id="bag-001">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb yellow"><i class="fa-solid fa-jar"></i></div>
-                      <div>
-                        <div class="prod-title">مزهرية فخار للزينة</div>
-                        <div class="prod-color">اللون: بيج</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-VAS-006</span></td>
-                  <td>ديكور</td>
-                  <td class="price">390 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span>26</span>
-                      <div class="mini-bar"><span style="width: 68%; background: #334155;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill green"><i class="fa-solid fa-check"></i> نشط</span></td>
-                  <td>أمس</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="عناية وجمال" data-status="active" data-product-id="bag-001">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb blue"><i class="fa-solid fa-droplet"></i></div>
-                      <div>
-                        <div class="prod-title">صابونة طبيعية</div>
-                        <div class="prod-color">اللون: أبيض</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-SOP-007</span></td>
-                  <td>عناية وجمال</td>
-                  <td class="price">95 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span>8</span>
-                      <div class="mini-bar"><span style="width: 28%; background: #334155;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill green"><i class="fa-solid fa-check"></i> نشط</span></td>
-                  <td>20 نوفمبر</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="ملابس" data-status="active" data-product-id="bag-001">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb pink"><i class="fa-solid fa-shirt"></i></div>
-                      <div>
-                        <div class="prod-title">وشاح صوف يدوي</div>
-                        <div class="prod-color">اللون: بيج</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-SCF-008</span></td>
-                  <td>ملابس</td>
-                  <td class="price">520 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span>45</span>
-                      <div class="mini-bar"><span style="width: 90%; background: #334155;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill green"><i class="fa-solid fa-check"></i> نشط</span></td>
-                  <td>20 نوفمبر</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="ديكور" data-status="active" data-product-id="bag-001">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb mint"><i class="fa-regular fa-image"></i></div>
-                      <div>
-                        <div class="prod-title">إطار صور خشبي</div>
-                        <div class="prod-color">اللون: أزرق</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-FRM-009</span></td>
-                  <td>ديكور</td>
-                  <td class="price">240 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span>27</span>
-                      <div class="mini-bar"><span style="width: 65%; background: #334155;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill green"><i class="fa-solid fa-check"></i> نشط</span></td>
-                  <td>20 نوفمبر</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-
-                <tr class="clickable-row" data-category="هدايا" data-status="inactive" data-product-id="bag-001">
-                  <td>
-                    <div class="prod-cell">
-                      <div class="prod-thumb yellow"><i class="fa-solid fa-gift"></i></div>
-                      <div>
-                        <div class="prod-title">صندوق هدايا مطرز</div>
-                        <div class="prod-color">اللون: بيج</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="sku-badge">LB-GFT-018</span></td>
-                  <td>هدايا</td>
-                  <td class="price">360 ج.م</td>
-                  <td>
-                    <div class="stock-cell">
-                      <span>9</span>
-                      <div class="mini-bar"><span style="width: 30%; background: #334155;"></span></div>
-                    </div>
-                  </td>
-                  <td><span class="pill gray-pill"><i class="fa-regular fa-circle-pause"></i> غير نشط</span></td>
-                  <td>19 نوفمبر</td>
-                  <td><button class="dots-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="pagination-bar">
-            <span class="table-info">عرض 1-10 من 128 منتج</span>
-            <div class="pagination-btns">
-              <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
-              <button class="page-btn active">1</button>
-              <button class="page-btn">2</button>
-              <span>...</span>
-              <button class="page-btn">13</button>
-              <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- ================= 3. صفحة إضافة منتج ================= -->
-      <div id="page-add-product" class="page-section">
-        <section class="welcome-bar">
-          <div>
-            <div class="breadcrumb">لمسة / المنتجات / إضافة منتج</div>
-            <h2 class="welcome-title">إضافة منتج</h2>
-            <p class="welcome-sub">أضف منتجاً جديداً إلى علامتك التجارية.</p>
-          </div>
-          <button class="btn-outline-sm" onclick="navigateTo('products')">العودة للمنتجات</button>
-        </section>
-
-        <form id="addProductForm" class="add-product-layout">
-          <!-- العمود الأيمن: الأقسام الرئيسية -->
-          <div class="form-main-col">
-            <!-- 1. معلومات المنتج -->
-            <div class="card form-section">
-              <div class="form-sec-header">
-                <span class="step-num">1</span>
-                <h3>معلومات المنتج</h3>
-              </div>
-
-              <div class="form-group">
-                <label>اسم المنتج <span class="req">*</span></label>
-                <input type="text" id="newProdName" placeholder="مثال: حقيبة قماش مطرزة" required />
-                <small class="hint">اسم واضح يساعد العملاء على إيجاد منتجك</small>
-              </div>
-
-              <div class="form-group">
-                <label>وصف المنتج <span class="req">*</span></label>
-                <textarea id="newProdDesc" rows="4" maxlength="500" placeholder="اكتب وصفاً مفصلاً للمنتج، الخامات، المقاسات، طريقة الصنع، وما يميزه..."></textarea>
-                <div class="char-counter"><span id="descCharCount">0</span>/500</div>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label>التصنيف <span class="req">*</span></label>
-                  <select id="newProdCategory">
-                    <option value="">اختر التصنيف</option>
-                    <option value="إكسسوارات">إكسسوارات</option>
-                    <option value="ديكور">ديكور</option>
-                    <option value="منزل">منزل</option>
-                    <option value="عناية وجمال">عناية وجمال</option>
-                    <option value="ملابس">ملابس</option>
-                    <option value="هدايا">هدايا</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label>SKU <span class="opt">(اختياري)</span></label>
-                  <input type="text" id="newProdSku" placeholder="مثال: LB-BAG-001" />
-                  <small class="hint">اختياري — إذا تركته فارغاً سيولد النظام رمزاً تلقائياً لك.</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- 2. صور المنتج -->
-            <div class="card form-section">
-              <div class="form-sec-header">
-                <span class="step-num">2</span>
-                <h3>صور المنتج</h3>
-                <span class="limit-tag">حتى 5 صور</span>
-              </div>
-
-              <label class="upload-dropzone" for="productImagesInput">
-                <i class="fa-solid fa-cloud-arrow-up"></i>
-                <div><strong>اسحب الصور هنا</strong> <span class="link-inline">أو اضغط للاختيار</span></div>
-                <small>يمكنك رفع حتى 5 صور. يفضل استخدام صور واضحة وعالية الجودة.</small>
-                <small>حتى 5 ميجابايت للصورة الواحدة — WEBP أو PNG أو JPG</small>
-                <input type="file" id="productImagesInput" accept=".webp,.png,.jpg,.jpeg" multiple hidden />
-              </label>
-
-              <div class="uploaded-label">الصور المرفوعة <span id="uploadedCountText">0/5</span></div>
-              <div class="uploaded-slots" id="uploadedSlots">
-                <div class="slot-box main-slot"><span class="slot-badge">الصورة الرئيسية</span><i class="fa-regular fa-image"></i></div>
-                <div class="slot-box"><i class="fa-regular fa-image"></i></div>
-                <div class="slot-box"><i class="fa-regular fa-image"></i></div>
-                <div class="slot-box">+</div>
-                <div class="slot-box">+</div>
-              </div>
-            </div>
-
-            <!-- 3. السعر -->
-            <div class="card form-section">
-              <div class="form-sec-header">
-                <span class="step-num">3</span>
-                <h3>السعر</h3>
-              </div>
-
-              <div class="form-row-3">
-                <div class="form-group">
-                  <label>السعر <span class="req">*</span></label>
-                  <div class="input-unit">
-                    <input type="number" id="newProdPrice" placeholder="0.00" min="0" step="0.01" />
-                    <span>ج.م</span>
-                  </div>
-                  <small class="hint">سعر البيع للعميل</small>
-                </div>
-
-                <div class="form-group">
-                  <label>السعر قبل الخصم <span class="opt">(اختياري)</span></label>
-                  <div class="input-unit">
-                    <input type="number" id="newProdOldPrice" placeholder="0.00" min="0" step="0.01" />
-                    <span>ج.م</span>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label>الخصم <span class="opt">(اختياري)</span></label>
-                  <div class="input-unit">
-                    <input type="number" id="newProdDiscount" value="0" min="0" max="100" />
-                    <span>%</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. المخزون -->
-            <div class="card form-section">
-              <div class="form-sec-header">
-                <span class="step-num">4</span>
-                <h3>المخزون</h3>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label>الكمية المتاحة <span class="req">*</span></label>
-                  <div class="input-unit">
-                    <input type="number" id="newProdStock" placeholder="مثال: 25" min="0" />
-                    <span>قطعة</span>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label>حد إعادة الطلب <span class="opt">(اختياري)</span></label>
-                  <div class="input-unit">
-                    <input type="number" id="newProdReorder" placeholder="مثال: 5" min="0" />
-                    <span>قطعة</span>
-                  </div>
-                  <small class="hint">سيظهر تنبيه عندما يصل المخزون إلى حد إعادة الطلب.</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- 5. خيارات المنتج -->
-            <div class="card form-section">
-              <div class="form-sec-header">
-                <span class="step-num">5</span>
-                <h3>خيارات المنتج</h3>
-                <span class="opt-pill">اختياري</span>
-              </div>
-              <p class="sec-desc">أضف خيارات مثل المقاس أو اللون إن كان المنتج متوفراً بأكثر من شكل.</p>
-
-              <div class="variant-card" id="sizeVariantBox">
-                <div class="variant-top">
-                  <input type="text" class="variant-title-input" value="المقاس" />
-                  <button type="button" class="remove-variant-btn" onclick="this.closest('.variant-card').remove()">حذف الخيار</button>
-                </div>
-                <div class="tags-container" id="sizeTags">
-                  <span class="tag-pill">صغير <button type="button" onclick="this.parentElement.remove()">×</button></span>
-                  <span class="tag-pill">متوسط <button type="button" onclick="this.parentElement.remove()">×</button></span>
-                  <span class="tag-pill">كبير <button type="button" onclick="this.parentElement.remove()">×</button></span>
-                  <div class="add-tag-box">
-                    <input type="text" placeholder="قيمة جديدة" id="newSizeInput" />
-                    <button type="button" id="addSizeTagBtn">إضافة</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="variant-card" id="colorVariantBox">
-                <div class="variant-top">
-                  <input type="text" class="variant-title-input" value="اللون" />
-                  <button type="button" class="remove-variant-btn" onclick="this.closest('.variant-card').remove()">حذف الخيار</button>
-                </div>
-                <div class="tags-container" id="colorTags">
-                  <span class="tag-pill">أبيض <button type="button" onclick="this.parentElement.remove()">×</button></span>
-                  <span class="tag-pill">أسود <button type="button" onclick="this.parentElement.remove()">×</button></span>
-                  <span class="tag-pill">بيج <button type="button" onclick="this.parentElement.remove()">×</button></span>
-                  <div class="add-tag-box">
-                    <input type="text" placeholder="قيمة جديدة" id="newColorInput" />
-                    <button type="button" id="addColorTagBtn">إضافة</button>
-                  </div>
-                </div>
-              </div>
-
-              <button type="button" class="btn-dashed" id="addCustomVariantBtn">+ إضافة خيار</button>
-            </div>
-
-            <!-- 6. التخصيص -->
-            <div class="card form-section">
-              <div class="form-sec-header">
-                <span class="step-num">6</span>
-                <h3>التخصيص</h3>
-                <span class="opt-pill">اختياري</span>
-              </div>
-
-              <div class="toggle-box">
-                <div>
-                  <strong>هذا المنتج قابل للتخصيص</strong>
-                  <p>فعلها إذا كان العميل يستطيع طلب تعديلات (نقش اسم، لون خاص...)</p>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" id="customizableToggle" />
-                  <span class="slider"></span>
-                </label>
-              </div>
-
-              <div class="form-group">
-                <label>مدة التجهيز</label>
-                <div class="prep-options" id="prepOptions">
-                  <button type="button" class="prep-btn active" data-prep="جاهز">✓ جاهز</button>
-                  <button type="button" class="prep-btn" data-prep="1–3 أيام">1–3 أيام</button>
-                  <button type="button" class="prep-btn" data-prep="4–7 أيام">4–7 أيام</button>
-                  <button type="button" class="prep-btn" data-prep="أكثر من 7 أيام">أكثر من 7 أيام</button>
-                </div>
-                <small class="hint">مهمة للمنتجات اليدوية أو المصنوعة حسب الطلب.</small>
-              </div>
-            </div>
-          </div>
-
-          <!-- العمود الأيسر: معاينة المنتج وحالة المنتج -->
-          <div class="form-side-col">
-            <div class="card preview-card">
-              <div class="preview-header">
-                <h3>معاينة المنتج</h3>
-                <span class="preview-badge">معاينة فقط</span>
-              </div>
-
-              <div class="preview-img-box" id="livePreviewImg">
-                <i class="fa-regular fa-image"></i>
-              </div>
-
-              <div class="preview-title" id="livePreviewName">اسم المنتج</div>
-              <div class="preview-price" id="livePreviewPrice">— ج.م</div>
-
-              <div class="preview-meta">
-                <span class="pill green" id="livePreviewStatus"><i class="fa-solid fa-check"></i> نشط</span>
-                <span class="prep-chip" id="livePreviewPrep">التجهيز: جاهز</span>
-              </div>
-            </div>
-
-            <div class="card status-selector-card">
-              <div class="form-sec-header">
-                <span class="step-num">7</span>
-                <h3>حالة المنتج</h3>
-              </div>
-
-              <label class="status-radio-card active" id="statusActiveCard">
-                <input type="radio" name="prodStatus" value="نشط" checked hidden />
-                <div>
-                  <div class="radio-title"><i class="fa-solid fa-check"></i> مفعل • نشط</div>
-                  <small>المنتج نشط يمكن عرضه وطلبه من العملاء.</small>
-                </div>
-              </label>
-
-              <label class="status-radio-card" id="statusInactiveCard">
-                <input type="radio" name="prodStatus" value="غير نشط" hidden />
-                <div>
-                  <div class="radio-title">• غير نشط</div>
-                  <small>يبقى محفوظاً لديك ولا يظهر للعملاء.</small>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- شريط الحفظ السفلي -->
-          <div class="form-footer-bar">
-            <button type="button" class="btn-cancel" onclick="navigateTo('products')">إلغاء</button>
-            <div class="footer-actions-left">
-              <button type="button" class="btn-draft" id="saveDraftBtn">حفظ كمسودة</button>
-              <button type="submit" class="btn-dark-primary">حفظ المنتج</button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- ================= 4. صفحة تفاصيل المنتج ================= -->
-      <div id="page-product-details" class="page-section">
-        <section class="welcome-bar">
-          <div>
-            <div class="breadcrumb">لمسة / المنتجات / تفاصيل المنتج</div>
-            <div class="details-title-row">
-              <h2 class="welcome-title" id="detailProdTitle">حقيبة قماش مطرزة</h2>
-              <span class="pill green"><i class="fa-solid fa-check"></i> نشط</span>
-            </div>
-            <div class="detail-sku-line">
-              <span class="sku-badge" id="detailProdSku">LB-BAG-001</span>
-              <span class="sub-text">SKU</span>
-            </div>
-          </div>
-
-          <div class="details-top-btns">
-            <button class="btn-outline-sm" onclick="navigateTo('add-product')">تعديل المنتج</button>
-            <button class="btn-outline-danger" id="toggleProductStateBtn">إيقاف المنتج</button>
-          </div>
-        </section>
-
-        <div class="details-layout">
-          <!-- العمود الأيمن -->
-          <div class="details-main-col">
-            <div class="card">
-              <h3 class="card-sub-heading">نظرة عامة على المنتج</h3>
-              <div class="overview-split">
-                <div class="overview-specs">
-                  <div class="spec-row">
-                    <span>اسم المنتج</span>
-                    <strong id="specName">حقيبة قماش مطرزة</strong>
-                  </div>
-                  <div class="spec-row">
-                    <span>التصنيف</span>
-                    <span class="cat-chip" id="specCategory">إكسسوارات</span>
-                  </div>
-                  <div class="spec-row">
-                    <span>السعر</span>
-                    <strong id="specPrice">450 ج.م</strong>
-                  </div>
-                  <div class="spec-row">
-                    <span>المخزون</span>
-                    <strong id="specStock">24 قطعة</strong>
-                  </div>
-                  <div class="spec-row">
-                    <span>حالة المنتج</span>
-                    <span class="pill green"><i class="fa-solid fa-check"></i> نشط</span>
-                  </div>
-                  <div class="spec-row">
-                    <span>مدة التجهيز</span>
-                    <strong id="specPrep">1–3 أيام</strong>
-                  </div>
-                  <div class="spec-row">
-                    <span>التخصيص</span>
-                    <span class="pill green"><i class="fa-solid fa-check"></i> متاح</span>
-                  </div>
-                </div>
-
-                <div class="overview-gallery">
-                  <div class="main-gallery-frame">
-                    <button type="button" class="gallery-nav prev" id="prevImgBtn"><i class="fa-solid fa-chevron-right"></i></button>
-                    <div class="gallery-placeholder" id="mainGalleryBox">
-                      <i class="fa-solid fa-bag-shopping"></i>
-                      <span id="galleryCaption">الواجهة — بيج</span>
-                    </div>
-                    <button type="button" class="gallery-nav next" id="nextImgBtn"><i class="fa-solid fa-chevron-left"></i></button>
-                    <span class="gallery-counter" id="galleryCounter">1 / 4</span>
-                  </div>
-
-                  <div class="thumbs-strip" id="galleryThumbs">
-                    <button type="button" class="thumb-item active" data-index="0" data-caption="الواجهة — بيج"><i class="fa-solid fa-bag-shopping"></i></button>
-                    <button type="button" class="thumb-item" data-index="1" data-caption="الوجه الأمامي — أبيض"><i class="fa-solid fa-bag-shopping"></i></button>
-                    <button type="button" class="thumb-item" data-index="2" data-caption="التفاصيل الجانبية — أسود"><i class="fa-solid fa-bag-shopping"></i></button>
-                    <button type="button" class="thumb-item" data-index="3" data-caption="صورة كاملة — بيج"><i class="fa-solid fa-bag-shopping"></i></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <h3 class="card-sub-heading">وصف المنتج</h3>
-              <p class="desc-text" id="detailProdDesc">
-                حقيبة قماش يدوية بتصميم بسيط وعصري، مصنوعة بعناية من خامات عالية الجودة ومناسبة للاستخدام اليومي.
-              </p>
-            </div>
-
-            <div class="card">
-              <h3 class="card-sub-heading">خيارات المنتج</h3>
-              <div class="option-group-block">
-                <span class="opt-label">المقاسات</span>
-                <div class="chip-group">
-                  <span class="opt-chip">متوسط</span>
-                  <span class="opt-chip">كبير</span>
-                  <span class="opt-chip">صغير</span>
-                </div>
-              </div>
-              <div class="option-group-block">
-                <span class="opt-label">الألوان</span>
-                <div class="chip-group">
-                  <span class="opt-chip">أسود</span>
-                  <span class="opt-chip">أبيض</span>
-                  <span class="opt-chip">بيج</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <h3 class="card-sub-heading">التخصيص</h3>
-              <div class="spec-row">
-                <span>الحالة</span>
-                <span class="pill green"><i class="fa-solid fa-check"></i> متاح</span>
-              </div>
-              <div class="spec-row">
-                <span>مدة التجهيز</span>
-                <strong>1–3 أيام</strong>
-              </div>
-              <div class="spec-row">
-                <span>خيارات التخصيص</span>
-                <strong>الاسم المكتوب واللون</strong>
-              </div>
-            </div>
-          </div>
-
-          <!-- العمود الأيسر -->
-          <div class="details-side-col">
-            <div class="card">
-              <h3 class="card-sub-heading">ملخص المخزون</h3>
-              <div class="stock-summary-nums">
-                <div>
-                  <small>المخزون الحالي</small>
-                  <div class="big-num" id="summaryCurrentStock">24</div>
-                </div>
-                <div class="text-left">
-                  <small>حد إعادة الطلب</small>
-                  <div class="med-num">5</div>
-                </div>
-                <span class="pill green"><i class="fa-solid fa-check"></i> متوفر</span>
-              </div>
-              <div class="progress-bar"><span style="width: 75%; background: #10b981;"></span></div>
-              <div class="scale-labels">
-                <span>0</span>
-                <span>▲ حد إعادة الطلب</span>
-              </div>
-            </div>
-
-            <div class="card">
-              <h3 class="card-sub-heading">نشاط المنتج</h3>
-              <div class="spec-row">
-                <span>آخر تحديث</span>
-                <strong>22 نوفمبر 2026 — 10:42 ص</strong>
-              </div>
-              <div class="spec-row">
-                <span>تم إنشاء المنتج</span>
-                <strong>15 نوفمبر 2026</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
+      <!-- منطقة عرض الصفحات -->
+      <main class="content-area" id="contentArea"></main>
+    </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- نافذة جانبية سريعة (Drawer) لمعاينة طلب جديد أو مكتمل -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer hidden" id="orderDrawer"></aside>
+
+  <!-- رسالة إشعار سريعة (Toast) -->
+  <div class="toast hidden" id="toastBox"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
