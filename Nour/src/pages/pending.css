@@ -1,0 +1,103 @@
+.pending-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #eee7d9;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.pending-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fff3cf;
+  border: 1px solid #f2bd35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1c293d;
+  outline: 1px dashed #f2bd35;
+  outline-offset: 5px;
+}
+
+.pending-card h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1c293d;
+  margin-bottom: 8px;
+}
+
+.pending-description {
+  color: #545658;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.pending-steps {
+  background: #fbf7e9;
+  border: 1px solid #eee3c8;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.pending-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  text-align: right;
+  font-size: 14px;
+  color: #1c293d;
+}
+
+.step-number {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  border-radius: 50%;
+  border: 1px solid #d8cba9;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.step-number.completed {
+  background: #1c293d;
+  color: white;
+  border-color: #1c293d;
+}
+
+.step-number.active {
+  background: #f2bd35;
+  border-color: #1c293d;
+}
+
+.step-status {
+  margin-right: auto;
+  font-size: 12px;
+  color: #714a0b;
+}
+
+.pending-button {
+  width: 100%;
+  height: 43px;
+  background: #ffffff;
+  border: 1px solid #e8dcc1;
+  border-radius: 7px;
+  color: #1c293d;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pending-button:hover {
+  background: #fbf7e9;
+}
